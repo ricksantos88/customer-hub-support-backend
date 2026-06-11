@@ -1,0 +1,34 @@
+[
+  {
+    "email": "master@system.com",
+    "document": "12345678901",
+    "password": "Master@123",
+    "role": "master",
+    "company_id": null,
+    "active": true
+  },
+  {
+    "email": "admin@matriz.com",
+    "document": "12345678000199",
+    "password": "Admin@123",
+    "role": "admin",
+    "company_id": 1,
+    "active": true
+  },
+  {
+    "email": "manager@matriz.com",
+    "document": "98765432100",
+    "password": "Manager@123",
+    "role": "manager",
+    "company_id": 1,
+    "active": true
+  },
+  {
+    "email": "user@matriz.com",
+    "document": "11122233344",
+    "password": "User@123",
+    "role": "single_user",
+    "company_id": 1,
+    "active": true
+  }
+]
