@@ -46,3 +46,4 @@ coverage.html
 # Swagger/docs generated output
 docs/swagger.json
 docs/swagger.yaml
+/api

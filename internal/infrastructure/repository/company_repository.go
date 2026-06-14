@@ -62,16 +62,16 @@ func (r *companyRepo) Create(ctx context.Context, c *company.Company) error {
 }
 
 func (r *companyRepo) GetByID(ctx context.Context, id uuid.UUID) (*company.Company, error) {
-	q := `SELECT id, type, parent_company_id, cnpj, razao_social, nome_fantasia,
-		inscricao_estadual, inscricao_municipal, email_contato, telefone,
+	q := `SELECT id, type, parent_company_id, cnpj, razao_social, COALESCE(nome_fantasia,''),
+		COALESCE(inscricao_estadual,''), COALESCE(inscricao_municipal,''), email_contato, COALESCE(telefone,''),
 		address, active, created_at, updated_at
 		FROM companies WHERE id = $1`
 	return r.scanOne(r.conn(ctx).QueryRow(ctx, q, id))
 }
 
 func (r *companyRepo) GetByCNPJ(ctx context.Context, cnpj string) (*company.Company, error) {
-	q := `SELECT id, type, parent_company_id, cnpj, razao_social, nome_fantasia,
-		inscricao_estadual, inscricao_municipal, email_contato, telefone,
+	q := `SELECT id, type, parent_company_id, cnpj, razao_social, COALESCE(nome_fantasia,''),
+		COALESCE(inscricao_estadual,''), COALESCE(inscricao_municipal,''), email_contato, COALESCE(telefone,''),
 		address, active, created_at, updated_at
 		FROM companies WHERE cnpj = $1`
 	return r.scanOne(r.conn(ctx).QueryRow(ctx, q, cnpj))
@@ -106,8 +106,8 @@ func (r *companyRepo) List(ctx context.Context, f company.Filter) ([]*company.Co
 		offset = 0
 	}
 	args = append(args, limit, offset)
-	q := fmt.Sprintf(`SELECT id, type, parent_company_id, cnpj, razao_social, nome_fantasia,
-		inscricao_estadual, inscricao_municipal, email_contato, telefone,
+	q := fmt.Sprintf(`SELECT id, type, parent_company_id, cnpj, razao_social, COALESCE(nome_fantasia,''),
+		COALESCE(inscricao_estadual,''), COALESCE(inscricao_municipal,''), email_contato, COALESCE(telefone,''),
 		address, active, created_at, updated_at
 		FROM companies %s ORDER BY created_at DESC LIMIT $%d OFFSET $%d`, where, i, i+1)
 
