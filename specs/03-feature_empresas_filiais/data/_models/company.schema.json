@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/03-feature_empresas_filiais/company.schema.json",
+  "title": "Company",
+  "description": "Empresa matriz com dados cadastrais/fiscais do mercado BR e endereço completo.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["legal_name", "cnpj", "tax_regime", "primary_cnae", "address"],
+  "properties": {
+    "id": { "type": "string", "format": "uuid", "readOnly": true },
+    "legal_name": { "type": "string", "minLength": 3, "maxLength": 255, "description": "Razão social." },
+    "trade_name": { "type": "string", "description": "Nome fantasia." },
+    "cnpj": { "type": "string", "pattern": "^[0-9]{14}$", "description": "14 dígitos, DV válido, único entre ativos." },
+    "state_registration": { "type": "string", "description": "Inscrição estadual ou 'ISENTO'." },
+    "municipal_registration": { "type": "string" },
+    "nire": { "type": "string", "description": "Número de Identificação do Registro de Empresas." },
+    "foundation_date": { "type": "string", "format": "date", "description": "Não pode ser futura." },
+    "tax_regime": { "type": "string", "enum": ["simples_nacional", "lucro_presumido", "lucro_real", "mei"] },
+    "legal_nature": { "type": "string", "description": "Natureza jurídica (código + descrição)." },
+    "company_size": { "type": "string", "enum": ["mei", "me", "epp", "demais"] },
+    "primary_cnae": { "type": "string", "pattern": "^[0-9]{7}$" },
+    "secondary_cnaes": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]{7}$" } },
+    "share_capital": { "type": "number", "minimum": 0, "description": "Capital social (BRL)." },
+    "registration_status": {
+      "type": "string",
+      "enum": ["ativa", "suspensa", "inapta", "baixada", "nula"],
+      "default": "ativa"
+    },
+    "phone": { "type": "string" },
+    "email": { "type": "string", "format": "email" },
+    "address": { "$ref": "address.schema.json" },
+    "active": { "type": "boolean", "default": true },
+    "created_by": { "type": "string", "format": "uuid", "readOnly": true },
+    "created_at": { "type": "string", "format": "date-time", "readOnly": true },
+    "updated_at": { "type": ["string", "null"], "format": "date-time", "readOnly": true }
+  }
+}

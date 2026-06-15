@@ -1,0 +1,16 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="api (debug)" type="GoApplicationRunConfiguration" factoryName="Go Application">
+    <module name="customer-hub-support-backend" />
+    <working_directory value="$PROJECT_DIR$" />
+    <envs>
+      <env name="DB_DSN" value="postgres://hub:hub@localhost:5432/customer_hub?sslmode=disable" />
+      <env name="JWT_SECRET" value="change_me_to_a_long_random_secret" />
+      <env name="PORT" value="8080" />
+    </envs>
+    <kind value="PACKAGE" />
+    <package value="github.com/customer-hub/support-backend/cmd/api" />
+    <directory value="$PROJECT_DIR$" />
+    <filePath value="$PROJECT_DIR$/cmd/api/main.go" />
+    <method v="2" />
+  </configuration>
+</component>

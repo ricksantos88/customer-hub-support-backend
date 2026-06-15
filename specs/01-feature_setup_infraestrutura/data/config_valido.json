@@ -1,0 +1,14 @@
+{
+  "app": { "env": "development", "port": 8080, "shutdown_timeout_seconds": 15 },
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "user": "customer_hub",
+    "password": "<segredo-via-env>",
+    "name": "customer_hub",
+    "sslmode": "disable",
+    "max_conns": 10,
+    "conn_timeout_seconds": 5
+  },
+  "log": { "level": "info" }
+}

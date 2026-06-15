@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/_template/entidade.schema.json",
+  "title": "Entidade",
+  "description": "Contrato de dados da entidade. Substitua pelos campos reais da feature.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["nome", "email", "tipo"],
+  "properties": {
+    "id": {
+      "type": "integer",
+      "description": "Gerado pelo banco. Ausente no payload de criação.",
+      "readOnly": true,
+      "minimum": 1
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "documento": {
+      "type": "string",
+      "description": "CPF (11) ou CNPJ (14), apenas dígitos.",
+      "pattern": "^[0-9]{11}$|^[0-9]{14}$"
+    },
+    "tipo": {
+      "type": "string",
+      "enum": ["matriz", "filial"]
+    },
+    "parent_id": {
+      "description": "Obrigatório quando tipo=filial; null quando tipo=matriz.",
+      "type": ["integer", "null"],
+      "minimum": 1
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "readOnly": true
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "readOnly": true
+    }
+  },
+  "allOf": [
+    {
+      "description": "Filial exige parent_id.",
+      "if": { "properties": { "tipo": { "const": "filial" } } },
+      "then": { "required": ["parent_id"], "properties": { "parent_id": { "type": "integer" } } }
+    },
+    {
+      "description": "Matriz não pode ter parent_id.",
+      "if": { "properties": { "tipo": { "const": "matriz" } } },
+      "then": { "properties": { "parent_id": { "const": null } } }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_motivo": "Caso negativo: documento inválido + filial sem parent_id. Deve falhar 422.",
+  "nome": "Empresa Quebrada",
+  "email": "nao-eh-email",
+  "documento": "123",
+  "tipo": "filial",
+  "parent_id": null
+}

@@ -1,0 +1,13 @@
+{
+  "_motivo": "Caso negativo RN02: produção com sslmode=disable. Boot deve falhar (fail-fast).",
+  "app": { "env": "production", "port": 8080 },
+  "database": {
+    "host": "db.prod.internal",
+    "port": 5432,
+    "user": "customer_hub",
+    "password": "<segredo-via-env>",
+    "name": "customer_hub",
+    "sslmode": "disable"
+  },
+  "log": { "level": "info" }
+}

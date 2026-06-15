@@ -1,0 +1,17 @@
+{
+  "legal_name": "Beta Comércio LTDA",
+  "trade_name": "Beta",
+  "cnpj": "12345678000100",
+  "tax_regime": "simples_nacional",
+  "primary_cnae": "4751201",
+  "company_size": "me",
+  "address": {
+    "zip_code": "30140071",
+    "street": "Av. Afonso Pena",
+    "number": "500",
+    "district": "Centro",
+    "city": "Belo Horizonte",
+    "state": "MG",
+    "country": "BR"
+  }
+}

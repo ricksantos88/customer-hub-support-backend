@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/01/app_config.schema.json",
+  "title": "AppConfig",
+  "description": "Configuração da aplicação carregada exclusivamente de variáveis de ambiente (12-factor). Segredos nunca em arquivo versionado.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["app", "database", "log"],
+  "properties": {
+    "app": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["env", "port"],
+      "properties": {
+        "env": {
+          "description": "APP_ENV",
+          "type": "string",
+          "enum": ["development", "staging", "production"],
+          "default": "development"
+        },
+        "port": {
+          "description": "APP_PORT",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535,
+          "default": 8080
+        },
+        "read_timeout_seconds": { "type": "integer", "exclusiveMinimum": 0, "default": 10 },
+        "write_timeout_seconds": { "type": "integer", "exclusiveMinimum": 0, "default": 10 },
+        "idle_timeout_seconds": { "type": "integer", "exclusiveMinimum": 0, "default": 60 },
+        "shutdown_timeout_seconds": { "type": "integer", "exclusiveMinimum": 0, "default": 15 }
+      }
+    },
+    "database": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Forneça DB_DSN OU os campos discretos. Senha é segredo (nunca logada).",
+      "required": ["host", "port", "user", "password", "name", "sslmode"],
+      "properties": {
+        "dsn": {
+          "description": "DB_DSN — se presente, tem precedência sobre os campos discretos.",
+          "type": "string",
+          "writeOnly": true
+        },
+        "host": { "description": "DB_HOST", "type": "string", "minLength": 1 },
+        "port": { "description": "DB_PORT", "type": "integer", "minimum": 1, "maximum": 65535, "default": 5432 },
+        "user": { "description": "DB_USER", "type": "string", "minLength": 1 },
+        "password": {
+          "description": "DB_PASSWORD — SEGREDO. Nunca serializar/logar.",
+          "type": "string",
+          "minLength": 1,
+          "writeOnly": true
+        },
+        "name": { "description": "DB_NAME", "type": "string", "minLength": 1 },
+        "sslmode": {
+          "description": "DB_SSLMODE. Em produção deve ser require ou verify-full (RN02).",
+          "type": "string",
+          "enum": ["disable", "require", "verify-full"],
+          "default": "disable"
+        },
+        "max_conns": { "description": "DB_MAX_CONNS", "type": "integer", "minimum": 1, "default": 10 },
+        "conn_timeout_seconds": { "description": "DB_CONN_TIMEOUT", "type": "integer", "exclusiveMinimum": 0, "default": 5 }
+      }
+    },
+    "log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level"],
+      "properties": {
+        "level": {
+          "description": "LOG_LEVEL",
+          "type": "string",
+          "enum": ["debug", "info", "warn", "error"],
+          "default": "info"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "description": "RN02 — produção proíbe sslmode=disable.",
+      "if": {
+        "properties": { "app": { "properties": { "env": { "const": "production" } } } }
+      },
+      "then": {
+        "properties": {
+          "database": { "properties": { "sslmode": { "enum": ["require", "verify-full"] } } }
+        }
+      }
+    }
+  ]
+}

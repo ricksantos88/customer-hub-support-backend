@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/03-feature_empresas_filiais/address.schema.json",
+  "title": "Address",
+  "description": "Endereço completo (value object) embutido em empresas e filiais. Obrigatório.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["zip_code", "street", "number", "district", "city", "state", "country"],
+  "properties": {
+    "zip_code": { "type": "string", "pattern": "^[0-9]{8}$", "description": "CEP, 8 dígitos." },
+    "street": { "type": "string", "minLength": 1, "description": "Logradouro." },
+    "number": { "type": "string", "minLength": 1 },
+    "complement": { "type": "string", "description": "Opcional." },
+    "district": { "type": "string", "minLength": 1, "description": "Bairro." },
+    "city": { "type": "string", "minLength": 1 },
+    "state": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "UF, 2 letras." },
+    "country": { "type": "string", "default": "BR" }
+  }
+}

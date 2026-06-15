@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/02-feature_gestao_usuarios/user.schema.json",
+  "title": "User",
+  "description": "Usuário do sistema. Contrato de persistência e de response (a senha NUNCA é serializada).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "email", "document", "role", "active", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "PK gerada pelo banco. Ausente no payload de criação.",
+      "readOnly": true
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 255
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "description": "Único, case-insensitive."
+    },
+    "document": {
+      "type": "string",
+      "description": "CPF, 11 dígitos, somente números, dígitos verificadores válidos, único.",
+      "pattern": "^[0-9]{11}$"
+    },
+    "role": {
+      "type": "string",
+      "enum": ["master", "admin", "manager", "client"]
+    },
+    "manager_id": {
+      "description": "Id do criador (manager+). NULL no registro público. Imutável após criação.",
+      "type": ["string", "null"],
+      "format": "uuid"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Soft delete seta false. Inativo não faz login."
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "readOnly": true
+    },
+    "updated_at": {
+      "description": "NULL na criação; preenchido na primeira e nas demais atualizações.",
+      "type": ["string", "null"],
+      "format": "date-time",
+      "readOnly": true
+    }
+  }
+}

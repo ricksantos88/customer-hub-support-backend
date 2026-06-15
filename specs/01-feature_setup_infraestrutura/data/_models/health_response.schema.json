@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/01/health_response.schema.json",
+  "title": "HealthResponse",
+  "description": "Corpo de resposta dos endpoints de saúde /healthz e /readyz.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["ok", "degraded"],
+      "description": "ok = saudável; degraded = alguma dependência falhou (readyz)."
+    },
+    "version": {
+      "type": "string",
+      "description": "Versão/commit do binário.",
+      "examples": ["1.0.0", "git-00239e7"]
+    },
+    "uptime_seconds": { "type": "integer", "minimum": 0 },
+    "checks": {
+      "type": "object",
+      "description": "Resultado por dependência. Presente em /readyz.",
+      "additionalProperties": { "type": "string", "enum": ["ok", "fail"] },
+      "properties": {
+        "database": { "type": "string", "enum": ["ok", "fail"] }
+      }
+    }
+  }
+}

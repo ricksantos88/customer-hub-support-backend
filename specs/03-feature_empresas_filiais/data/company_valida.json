@@ -1,0 +1,24 @@
+{
+  "legal_name": "Acme Indústria LTDA",
+  "trade_name": "Acme",
+  "cnpj": "12345678000195",
+  "state_registration": "ISENTO",
+  "tax_regime": "lucro_presumido",
+  "primary_cnae": "2599301",
+  "secondary_cnaes": ["4669999"],
+  "share_capital": 150000.00,
+  "company_size": "epp",
+  "foundation_date": "2015-03-10",
+  "phone": "+5511999990000",
+  "email": "contato@acme.com",
+  "address": {
+    "zip_code": "01310930",
+    "street": "Av. Paulista",
+    "number": "1000",
+    "complement": "Sala 12",
+    "district": "Bela Vista",
+    "city": "São Paulo",
+    "state": "SP",
+    "country": "BR"
+  }
+}

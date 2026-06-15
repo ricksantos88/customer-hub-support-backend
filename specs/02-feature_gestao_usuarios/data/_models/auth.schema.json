@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/02-feature_gestao_usuarios/auth.schema.json",
+  "title": "Auth",
+  "description": "Contratos de autenticação: credenciais de login, payload de refresh e par de tokens emitido.",
+  "type": "object",
+  "$defs": {
+    "LoginRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["email", "password"],
+      "properties": {
+        "email": { "type": "string", "format": "email" },
+        "password": { "type": "string", "minLength": 1 }
+      }
+    },
+    "RefreshRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "refresh_token pode vir no corpo ou em cookie HttpOnly.",
+      "properties": {
+        "refresh_token": { "type": "string" }
+      }
+    },
+    "TokenPair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["access_token", "token_type", "expires_in"],
+      "properties": {
+        "access_token": { "type": "string", "description": "JWT. Claims: user_id, role, iat, exp. TTL 12h." },
+        "token_type": { "type": "string", "const": "Bearer" },
+        "expires_in": { "type": "integer", "const": 43200, "description": "Segundos (12h)." },
+        "refresh_token": { "type": "string", "description": "Opaco, alta entropia, TTL 7 dias, rotacionado e revogável." }
+      }
+    },
+    "ChangePasswordRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["old_password", "new_password"],
+      "properties": {
+        "old_password": { "type": "string", "minLength": 1 },
+        "new_password": {
+          "type": "string",
+          "minLength": 8,
+          "pattern": "^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/02-feature_gestao_usuarios/register_request.schema.json",
+  "title": "RegisterRequest",
+  "description": "Payload do registro público (POST /v1/register). Qualquer 'role' enviada é ignorada; o servidor força role=manager.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "email", "document", "password"],
+  "properties": {
+    "name": { "type": "string", "minLength": 3, "maxLength": 255 },
+    "email": { "type": "string", "format": "email" },
+    "document": { "type": "string", "pattern": "^[0-9]{11}$" },
+    "password": {
+      "type": "string",
+      "minLength": 8,
+      "description": "Mín. 8, ao menos 1 maiúscula, 1 dígito e 1 caractere especial.",
+      "pattern": "^(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}$"
+    }
+  }
+}
