@@ -1,0 +1,14 @@
+{
+  "title": "Customer Hub Support API",
+  "version": "v1.0.0",
+  "servers": [
+    { "url": "http://localhost:8080", "description": "Local" }
+  ],
+  "security_schemes": {
+    "bearer": { "type": "http", "scheme": "bearer", "bearer_format": "JWT" }
+  },
+  "docs_base_path": "/docwire/",
+  "source_dir": "./internal/interfaces/http/handler",
+  "mode": "annotations",
+  "docs_enabled": true
+}

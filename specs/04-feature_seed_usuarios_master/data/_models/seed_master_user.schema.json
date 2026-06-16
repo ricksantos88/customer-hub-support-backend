@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/04-feature_seed_usuarios_master/seed_master_user.schema.json",
+  "title": "SeedMasterUser",
+  "description": "Atributos NÃO sensíveis de um usuário master semeado via migração. A senha (hash bcrypt) NUNCA aparece neste contrato: é injetada por variável de ambiente no momento da migração (RN04).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "email", "document", "role", "password_hash_env"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 255,
+      "description": "Nome do master."
+    },
+    "email": {
+      "type": "string",
+      "format": "email",
+      "pattern": "^[a-z0-9._%+-]+@gwtech\\.com$",
+      "description": "E-mail único (CITEXT). Domínio gwtech.com."
+    },
+    "document": {
+      "type": "string",
+      "pattern": "^[0-9]{11}$",
+      "description": "CPF, 11 dígitos, dígitos verificadores válidos, único."
+    },
+    "role": {
+      "type": "string",
+      "const": "master",
+      "description": "Sempre master."
+    },
+    "manager_id": {
+      "type": "null",
+      "description": "Sempre null para master semeado."
+    },
+    "active": {
+      "type": "boolean",
+      "const": true,
+      "default": true
+    },
+    "password_hash_env": {
+      "type": "string",
+      "description": "Nome da variável de ambiente que carrega o hash bcrypt (custo >= 12) no momento da migração. O valor (segredo) NUNCA é versionado.",
+      "examples": ["MASTER_WENDEL_PASSWORD_HASH", "MASTER_GEDALIAS_PASSWORD_HASH"]
+    }
+  }
+}

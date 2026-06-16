@@ -1,0 +1,10 @@
+{
+  "_motivo": "Caso negativo: domínio de e-mail fora de gwtech.com, CPF inválido (DV errado) e tentativa de embutir senha em texto plano (campo proibido). Deve ser rejeitado pela validação da spec (RN04/RN05/RN06).",
+  "name": "Intruso",
+  "email": "intruso@outrodominio.com",
+  "document": "12345678900",
+  "role": "master",
+  "manager_id": null,
+  "active": true,
+  "password": "SenhaEmTextoPlano123!"
+}

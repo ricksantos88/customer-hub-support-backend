@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/05-feature_documentacao_api_docwire/annotated_endpoint.schema.json",
+  "title": "AnnotatedEndpoint",
+  "description": "Forma normalizada do bloco de annotations exigido em cada handler (RN02). Representa o que o parser do DocWire extrai dos doc-comments; não é um payload de API.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["route", "summary", "tags", "responses"],
+  "properties": {
+    "route": {
+      "type": "string",
+      "description": "@Route — METHOD /path. Obrigatório.",
+      "pattern": "^(GET|POST|PUT|PATCH|DELETE|HEAD|OPTIONS) /.*$"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "description": "@Summary."
+    },
+    "description": {
+      "type": "string",
+      "description": "@Desc (opcional)."
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "@Tags."
+    },
+    "query": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "required"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "required": { "type": "boolean" }
+        }
+      },
+      "description": "@Query name \"desc\" required|optional."
+    },
+    "path_params": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      },
+      "description": "@Path name \"desc\" (sempre obrigatório)."
+    },
+    "body": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "type_name": { "type": "string" },
+        "description": { "type": "string" },
+        "required": { "type": "boolean" }
+      },
+      "description": "@Body \"desc\" required|optional (type_name resolvido pelo responseResolver)."
+    },
+    "responses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "type_name"],
+        "properties": {
+          "code": { "type": "integer", "minimum": 100, "maximum": 599 },
+          "type_name": { "type": "string", "description": "DTO resolvido pelo responseResolver (RN05)." },
+          "description": { "type": "string" }
+        }
+      },
+      "description": "@Response code TypeName \"desc\" (repetível)."
+    },
+    "auth": {
+      "type": ["string", "null"],
+      "enum": ["bearer", null],
+      "description": "@Auth — 'bearer' para protegidos; null/ausente para públicos (RN03)."
+    }
+  }
+}

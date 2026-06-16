@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Wendel",
+    "email": "wendel@gwtech.com",
+    "document": "39053344705",
+    "role": "master",
+    "manager_id": null,
+    "active": true,
+    "password_hash_env": "MASTER_WENDEL_PASSWORD_HASH"
+  },
+  {
+    "name": "Gedalias",
+    "email": "gedalias@gwtech.com",
+    "document": "52998224725",
+    "role": "master",
+    "manager_id": null,
+    "active": true,
+    "password_hash_env": "MASTER_GEDALIAS_PASSWORD_HASH"
+  }
+]

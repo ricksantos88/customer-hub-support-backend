@@ -1,0 +1,14 @@
+# Binaries
+/bin/
+*.exe
+
+# Env & secrets — never commit (AGENTS.md §6)
+.env
+*.local
+
+# Test & coverage artifacts
+cover.out
+*.test
+
+# Editor / OS
+.DS_Store

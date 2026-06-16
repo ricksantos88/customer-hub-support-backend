@@ -1,0 +1,13 @@
+# Non-secret, structured defaults (12-factor, AGENTS.md §9).
+# Secrets (DB_PASSWORD, JWT_SECRET, master hashes) come ONLY from the environment
+# and are never placed here.
+app:
+  read_timeout_seconds: 10
+  write_timeout_seconds: 10
+  idle_timeout_seconds: 60
+  shutdown_timeout_seconds: 15
+database:
+  max_conns: 10
+  conn_timeout_seconds: 5
+log:
+  level: info

@@ -1,0 +1,7 @@
+{
+  "_motivo": "Casos negativos combinados que a validação da feature deve rejeitar: (1) falta a tag obrigatória @Route (route ausente); (2) tags vazias; (3) nenhuma @Response; (4) esquema de auth inexistente. Além disso, este endpoint estaria sendo registrado pelo modo programático (proibido, RN01) — o que também deve ser barrado em revisão de PR.",
+  "summary": "",
+  "tags": [],
+  "responses": [],
+  "auth": "oauth2_inexistente"
+}

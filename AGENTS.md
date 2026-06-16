@@ -183,7 +183,7 @@ logger.InfoContext(ctx, "request handled",
 ```
 
 - **Métricas e tracing** via **OpenTelemetry**: exporte métricas para **Prometheus** e traces para **Jaeger**. Propague `context` com o span por toda a chamada.
-- **Documentação OpenAPI/Swagger** gerada automaticamente com `swaggo/swag` a partir de anotações nos handlers. Todo handler novo tem anotações completas (`@Summary`, `@Tags`, `@Param`, `@Success`, `@Failure`, `@Security`) — PR sem anotação não é aceito.
+- **Documentação OpenAPI/Swagger** gerada automaticamente com `github.com/ricksantos88/docwire` (v0.5.0+, modo annotations) a partir de anotações nos handlers. Todo handler novo tem anotações completas (`@Route`, `@Summary`, `@Tags`, `@Query`/`@Path`/`@Body`, `@Response`, `@Auth`) — PR sem anotação não é aceito.
 
 ---
 
@@ -268,5 +268,5 @@ if err := repo.Save(ctx, user); err != nil {
 - [ ] Entradas validadas; erros no formato JSON padronizado?
 - [ ] `context` propagado; sem data race; sem vazamento de goroutine; graceful shutdown ok?
 - [ ] `gofmt` + `go vet` + `golangci-lint` + `govulncheck` limpos?
-- [ ] Handlers com anotações Swagger; logs estruturados em JSON sem PII?
+- [ ] Handlers com anotações DocWire; logs estruturados em JSON sem PII?
 - [ ] Racional de cada decisão explicado no PR?

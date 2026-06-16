@@ -1,0 +1,14 @@
+{
+  "route": "POST /v1/companies",
+  "summary": "Criar empresa",
+  "description": "Cadastra uma empresa matriz e vincula automaticamente o criador.",
+  "tags": ["companies"],
+  "body": { "type_name": "CompanyRequest", "description": "Dados cadastrais/fiscais", "required": true },
+  "responses": [
+    { "code": 201, "type_name": "CompanyResponse", "description": "Empresa criada" },
+    { "code": 422, "type_name": "ErrorResponse", "description": "Validação" },
+    { "code": 409, "type_name": "ErrorResponse", "description": "CNPJ duplicado" },
+    { "code": 401, "type_name": "ErrorResponse", "description": "Não autenticado" }
+  ],
+  "auth": "bearer"
+}

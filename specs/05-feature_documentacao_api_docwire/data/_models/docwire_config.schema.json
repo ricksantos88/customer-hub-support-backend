@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://customer-hub/specs/05-feature_documentacao_api_docwire/docwire_config.schema.json",
+  "title": "DocWireConfig",
+  "description": "Configuração do Engine do DocWire (modo annotations). Espelha docwire.NewEngine(...) com WithServer e WithSecurityScheme. O modo programático é proibido nesta feature (RN01).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "version", "servers", "security_schemes", "docs_base_path", "source_dir", "mode"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "info.title da OpenAPI."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "info.version (SemVer)."
+    },
+    "servers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "description"],
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "description": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "security_schemes": {
+      "type": "object",
+      "description": "Esquemas de segurança registrados. Nesta feature, apenas 'bearer' (BearerJWT).",
+      "additionalProperties": false,
+      "required": ["bearer"],
+      "properties": {
+        "bearer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "scheme"],
+          "properties": {
+            "type": { "type": "string", "const": "http" },
+            "scheme": { "type": "string", "const": "bearer" },
+            "bearer_format": { "type": "string", "const": "JWT" }
+          }
+        }
+      }
+    },
+    "docs_base_path": {
+      "type": "string",
+      "const": "/docwire/",
+      "description": "Prefixo onde a UI (/docwire/) e a spec (/docwire/doc.json) são servidas."
+    },
+    "source_dir": {
+      "type": "string",
+      "description": "Diretório parseado por parser.ParseDir (annotations vivem nos handlers).",
+      "examples": ["./internal/interfaces/http/handler"]
+    },
+    "mode": {
+      "type": "string",
+      "const": "annotations",
+      "description": "Modo de geração. DEVE ser 'annotations'; 'programmatic' é proibido (RN01)."
+    },
+    "docs_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Gate de exposição. Default true em dev/staging; em production o default é false (RN08)."
+    }
+  }
+}
